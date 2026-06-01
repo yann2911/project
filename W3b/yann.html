@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Outdoor Rent</title>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      background:#f5f5f5;
+      color:#333;
+    }
+
+    header{
+      background:#2d6a4f;
+      color:white;
+      padding:25px;
+      text-align:center;
+    }
+
+    header h1{
+      margin-bottom:8px;
+    }
+
+    header p{
+      margin:4px 0;
+      font-size:14px;
+    }
+
+    nav{
+      background:#40916c;
+      padding:12px;
+      text-align:center;
+    }
+
+    nav a{
+      color:white;
+      text-decoration:none;
+      margin:0 15px;
+      font-weight:bold;
+    }
+
+    .container{
+      width:90%;
+      margin:auto;
+      padding:30px 0;
+    }
+
+    .title{
+      margin-bottom:20px;
+      color:#2d6a4f;
+    }
+
+    .card-container{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      border-radius:10px;
+      overflow:hidden;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .card img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+    }
+
+    .card-body{
+      padding:15px;
+    }
+
+    .card-body h3{
+      margin-bottom:10px;
+      color:#2d6a4f;
+    }
+
+    .card-body p{
+      margin-bottom:8px;
+      font-size:14px;
+    }
+
+    .btn{
+      width:100%;
+      padding:10px;
+      border:none;
+      background:#2d6a4f;
+      color:white;
+      border-radius:5px;
+      cursor:pointer;
+      margin-top:10px;
+    }
+
+    .btn:hover{
+      background:#1b4332;
+    }
+
+    /* LOGIN & REGISTER */
+
+    .auth-page{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#d8f3dc;
+      padding:20px;
+    }
+
+    .auth-box{
+      width:350px;
+      background:white;
+      padding:25px;
+      border-radius:10px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    .auth-box h2{
+      text-align:center;
+      margin-bottom:20px;
+      color:#2d6a4f;
+    }
+
+    .form-group{
+      margin-bottom:15px;
+    }
+
+    .form-group label{
+      display:block;
+      margin-bottom:5px;
+      font-size:14px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea{
+      width:100%;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:5px;
+    }
+
+    .text-center{
+      text-align:center;
+      margin-top:15px;
+      font-size:14px;
+    }
+
+    .text-center a{
+      color:#2d6a4f;
+      font-weight:bold;
+      cursor:pointer;
+      text-decoration:none;
+    }
+
+    /* MODAL */
+
+    .modal{
+      display:none;
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      height:100%;
+      background:rgba(0,0,0,0.5);
+      overflow:auto;
+    }
+
+    .modal-content{
+      background:white;
+      width:90%;
+      max-width:450px;
+      margin:40px auto;
+      padding:20px;
+      border-radius:10px;
+    }
+
+    .close{
+      float:right;
+      font-size:20px;
+      cursor:pointer;
+      color:red;
+    }
+
+    .syarat-box{
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+      margin-bottom:30px;
+      line-height:1.8;
+    }
+
+    footer{
+      background:#2d6a4f;
+      color:white;
+      text-align:center;
+      padding:15px;
+      margin-top:40px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<!-- REGISTER -->
+
+<div class="auth-page" id="registerPage">
+
+  <div class="auth-box">
+
+    <h2>Register Outdoor Rent</h2>
+
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="regUsername">
+    </div>
+
+    <div class="form-group">
+      <label>No HP</label>
+      <input type="text" id="regPhone">
+    </div>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="regEmail">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="regPassword">
+    </div>
+
+    <button class="btn" onclick="register()">
+      Register
+    </button>
+
+    <div class="text-center">
+      Sudah punya akun?
+      <a onclick="showLogin()">Login</a>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- LOGIN -->
+
+<div class="auth-page" id="loginPage" style="display:none;">
+
+  <div class="auth-box">
+
+    <h2>Login Outdoor Rent</h2>
+
+    <div class="form-group">
+      <label>Email</label>
+      <input type="email" id="loginEmail">
+    </div>
+
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPassword">
+    </div>
+
+    <button class="btn" onclick="login()">
+      Login
+    </button>
+
+    <div class="text-center">
+      Belum punya akun?
+      <a onclick="showRegister()">Register</a>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- MAIN -->
+
+<div id="mainPage" style="display:none;">
+
+  <header>
+
+    <h1>U-Rent</h1>
+
+    <p>Penyewaan Alat Outdoor Semarang</p>
+
+    <br>
+
+    <p>
+      📍 Jl. Trangkil I, Sukorejo, Sekaran, Kec. Gn. Pati,
+      Kota Semarang, Jawa Tengah 50221
+    </p>
+
+    <p>
+      ☎ 085893568078
+    </p>
+
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </nav>
+
+  <div class="container">
+
+    <!-- SYARAT -->
+
+    <h2 class="title">
+      Syarat & Ketentuan Peminjaman
+    </h2>
+
+    <div class="syarat-box">
+
+      <ol>
+
+        <li>
+          Wajib menggunakan kartu identitas
+          (KTP, SIM, Paspor, atau Kartu Pelajar)
+        </li>
+
+        <li>
+          Barang wajib dikembalikan tepat waktu.
+          Keterlambatan dikenakan denda
+          Rp10.000 / hari
+        </li>
+
+        <li>
+          Pemesanan barang maksimal H-1
+          sebelum tanggal sewa
+        </li>
+
+        <li>
+          Perubahan jadwal wajib diinformasikan
+          maksimal H-1
+        </li>
+
+        <li>
+          Pengembalian barang harus dalam kondisi
+          baik dan layak
+        </li>
+
+        <li>
+          Penyewa wajib menanggung biaya perbaikan
+          atau mengganti unit baru apabila barang
+          hilang atau rusak
+        </li>
+
+        <li>
+          Gratis ongkir dalam radius 5 KM
+          dari toko. Lebih dari itu dikenakan
+          biaya Rp2.000 / KM
+        </li>
+
+      </ol>
+
+    </div>
+
+    <!-- BARANG -->
+
+    <h2 class="title">Daftar Alat Outdoor</h2>
+
+    <div class="card-container">
+
+      <!-- 1 -->
+
+      <div class="card">
+        <img src="Tenda.jpg">
+        <div class="card-body">
+          <h3>Tenda Camping</h3>
+          
+          <p>Rp75.000 / hari</p>
+          <button class="btn" onclick="openModal('Tenda Camping')">
+            Booking
+          </button>
+        </div>
+      </div>
+
+      <!-- 2 -->
+
+      <div class="card">
+        <img src="Carier 50 L.jpg">
+        <div class="card-body">
+          <h3>Carrier 50 L</h3>
+          
+          <p>Rp40.000 / hari</p>
+          <button class="btn" onclick="openModal('Carrier 50 L')">
+            Booking
+          </button>
+        </div>
+      </div>
+
+      <!-- 3 -->
+
+      <div class="card">
+        <img src="Carier 60 L.jpg">
+        <div class="card-body">
+          <h3>Carrier 60 L</h3>
+          
+          <p>Rp45.000 / hari</p>
+          <button class="btn" onclick="openModal('Carrier 60 L')">
+            Booking
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 -->
+
+      <div class="card">
+        <img src="Sepatu Gunung.jpg">
+        <div class="card-body">
+          <h3>Sepatu Gunung Uk 39-44</h3>
+          
+          <p>Rp20.000 / hari</p>
+          <button class="btn" onclick="openModal('Sepatu Gunung')">
+            Booking
+          </button>
+        </div>
+      </div>
+
+      <!-- 5 -->
+
+      <div class="card">
+        <img src="Sleeping Bag.jpg">
+        <div class="card-body">
+          <h3>Sleeping Bag</h3>
+          
+          <p>Rp15.000 / hari</p>
+          <button class="btn" onclick="openModal('Sleeping Bag')">
+            Booking
+          </button>
+        </div>
+      </div>
+
+      <!-- 6 -->
+
+      <div class="card">
+        <img src="Headlamp.jpg">
+        <div class="card-body">
+          <h3>Headlamp</h3>
+          
+          <p>Rp5.000 / hari</p>
+          <button class="btn" onclick="openModal('Headlamp')">
+            Booking
+          </button>
+        </div>
+      </div>
+
+      <!-- 7 -->
+
+      <div class="card">
+        <img src="matras camping.jpg">
+        <div class="card-body">
+          <h3>Matras Camping</h3>
+          
+          <p>Rp5.000 / hari</p>
+          <button class="btn" onclick="openModal('Matras Camping')">
+            Booking
+          </button>
+        </div>
+      </div>
+
+      <!-- 8 -->
+
+      <div class="card">
+        <img src="Daypack 10L.jpg">
+        <div class="card-body">
+          <h3>Daypack 10 L</h3>
+          <p>Stok : 9</p>
+          <p>Rp20.000 / hari</p>
+          <button class="btn" onclick="openModal('Daypack 10L')">
+            Booking
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+  <footer>
+    © 2026  U-Rent
+  </footer>
+
+</div>
+
+<!-- MODAL -->
+
+<div class="modal" id="bookingModal">
+
+  <div class="modal-content">
+
+    <span class="close" onclick="closeModal()">✖</span>
+
+    <h2 style="margin-bottom:20px;">
+      Form Booking
+    </h2>
+
+    <div class="form-group">
+      <label>Barang</label>
+      <input type="text" id="barang" readonly>
+    </div>
+
+    <div class="form-group">
+      <label>Nama Peminjam</label>
+      <input type="text" id="nama">
+    </div>
+
+    <div class="form-group">
+      <label>Tanggal Pinjam</label>
+      <input type="date" id="tglPinjam">
+    </div>
+
+    <div class="form-group">
+      <label>Tanggal Kembali</label>
+      <input type="date" id="tglKembali">
+    </div>
+
+    <div class="form-group">
+      <label>Jaminan / Identitas</label>
+      <textarea id="jaminan"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Pembayaran</label>
+      <select id="pembayaran">
+        <option>Transfer Bank</option>
+        <option>QRIS</option>
+        <option>E-Wallet</option>
+        <option>COD</option>
+      </select>
+    </div>
+
+    <button class="btn" onclick="booking()">
+      Simpan Booking
+    </button>
+
+  </div>
+
+</div>
+
+<script>
+
+  // DATABASE SEMENTARA REALTIME
+  let users = JSON.parse(localStorage.getItem("users")) || [];
+
+  // SHOW LOGIN
+
+  function showLogin(){
+
+    document.getElementById("registerPage")
+    .style.display = "none";
+
+    document.getElementById("loginPage")
+    .style.display = "flex";
+
+  }
+
+  // SHOW REGISTER
+
+  function showRegister(){
+
+    document.getElementById("loginPage")
+    .style.display = "none";
+
+    document.getElementById("registerPage")
+    .style.display = "flex";
+
+  }
+
+  // REGISTER
+
+  function register(){
+
+    let username =
+      document.getElementById("regUsername").value;
+
+    let phone =
+      document.getElementById("regPhone").value;
+
+    let email =
+      document.getElementById("regEmail").value;
+
+    let password =
+      document.getElementById("regPassword").value;
+
+    if(username == "" ||
+       phone == "" ||
+       email == "" ||
+       password == ""){
+
+      alert("Lengkapi data register");
+
+      return;
+    }
+
+    let userData = {
+      username: username,
+      phone: phone,
+      email: email,
+      password: password
+    };
+
+    users.push(userData);
+
+    localStorage.setItem("users",
+    JSON.stringify(users));
+
+    alert("Register berhasil");
+
+    showLogin();
+
+  }
+
+  // LOGIN
+
+  function login(){
+
+    let email =
+      document.getElementById("loginEmail").value;
+
+    let password =
+      document.getElementById("loginPassword").value;
+
+    let validUser =
+      users.find(user =>
+        user.email == email &&
+        user.password == password
+      );
+
+    if(validUser){
+
+      alert("Login berhasil");
+
+      document.getElementById("loginPage")
+      .style.display = "none";
+
+      document.getElementById("mainPage")
+      .style.display = "block";
+
+    }else{
+
+      alert("Email atau password salah");
+
+    }
+
+  }
+
+  // LOGOUT
+
+  function logout(){
+
+    location.reload();
+
+  }
+
+  // OPEN MODAL
+
+  function openModal(namaBarang){
+
+    document.getElementById("bookingModal")
+    .style.display = "block";
+
+    document.getElementById("barang")
+    .value = namaBarang;
+
+  }
+
+  // CLOSE MODAL
+
+  function closeModal(){
+
+    document.getElementById("bookingModal")
+    .style.display = "none";
+
+  }
+
+  // BOOKING WA
+
+  function booking(){
+
+    let barang =
+      document.getElementById("barang").value;
+
+    let nama =
+      document.getElementById("nama").value;
+
+    let pinjam =
+      document.getElementById("tglPinjam").value;
+
+    let kembali =
+      document.getElementById("tglKembali").value;
+
+    let jaminan =
+      document.getElementById("jaminan").value;
+
+    let pembayaran =
+      document.getElementById("pembayaran").value;
+
+    let nomorAdmin = "6285893568078";
+
+    let pesan =
+`Halo Admin Outdoor Rent,
+
+Saya ingin booking barang:
+
+Barang : ${barang}
+Nama : ${nama}
+Tanggal Pinjam : ${pinjam}
+Tanggal Kembali : ${kembali}
+Jaminan : ${jaminan}
+Pembayaran : ${pembayaran}
+
+Terima kasih.`;
+
+    let url =
+`https://wa.me/${nomorAdmin}?text=${encodeURIComponent(pesan)}`;
+
+    alert("Booking berhasil!");
+
+    window.open(url, "_blank");
+
+    closeModal();
+
+  }
+
+</script>
+
+</body>
+</html>
